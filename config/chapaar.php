@@ -47,7 +47,7 @@ return [
             'api_key' => '',
             'line_number' => '',
             'request_options' => [
-                 // \GuzzleHttp\RequestOptions::VERIFY => false,
+                // \GuzzleHttp\RequestOptions::VERIFY => false,
             ],
         ],
         /* Configuration for the 'ghasedak' driver */
@@ -63,6 +63,17 @@ return [
             'url' => 'https://rest.payamak-panel.com/api/SendSMS/%s',
             'username' => '',
             'password' => '',
+        ],
+        /* Configuration for the 'farazsms' driver */
+        'farazsms' => [
+            'title' => 'chapaar::driver.farazsms',
+            'url' => 'https://api.iranpayamak.com/ws/v1/',
+            'api_key' => '',
+            'line_number' => '',
+            'number_format' => 'english',
+            'request_options' => [
+                // \GuzzleHttp\RequestOptions::VERIFY => false,
+            ],
         ],
     ],
 ];
