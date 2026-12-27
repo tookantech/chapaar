@@ -108,8 +108,8 @@ class FarapayamakConnector implements DriverConnector
     {
 
         $params = [...$params, ...[
-            'username' => $this->setting->username,
-            'password' => $this->setting->password,
+            'username' => static::$setting->username,
+            'password' => static::$setting->password,
         ]];
         $response = $this->client->post($url, [
             'form_params' => $params,

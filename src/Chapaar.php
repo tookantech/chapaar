@@ -2,7 +2,7 @@
 
 namespace TookanTech\Chapaar;
 
-use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Exception\BadResponseException;
 use Throwable;
 use TookanTech\Chapaar\Contracts\DriverConnector;
 use TookanTech\Chapaar\Contracts\DriverMessage;
@@ -100,7 +100,7 @@ class Chapaar
 
     protected function extractStatusCode(Throwable $exception): ?int
     {
-        if ($exception instanceof RequestException && $exception->hasResponse()) {
+        if ($exception instanceof BadResponseException) {
             return $exception->getResponse()->getStatusCode();
         }
 
