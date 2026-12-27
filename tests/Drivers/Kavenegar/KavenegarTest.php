@@ -6,16 +6,18 @@ use Symfony\Component\HttpFoundation\Response;
 use TookanTech\Chapaar\Drivers\Kavenegar\KavenegarConnector;
 use TookanTech\Chapaar\Drivers\Kavenegar\KavenegarMessage;
 use TookanTech\Chapaar\Exceptions\ApiException;
+use TookanTech\Chapaar\Exceptions\HttpException;
+use TookanTech\Chapaar\SmsMessage;
 
 beforeEach(fn () => config()->set('chapaar.default', 'kavenegar'));
 afterEach(fn () => m::close());
 it('can generate endpoint', function () {
-    $endpoint = (new KavenegarConnector())::endpoint('sms', 'send.json');
+    $endpoint = (new KavenegarConnector)::endpoint('sms', 'send.json');
     expect($endpoint)->toBe('https://api.kavenegar.com/v1/sms/send.json');
 });
 it('should select kavenegar based on config', function () {
     config()->set('chapaar.default', 'kavenegar');
-    $driver = (new \TookanTech\Chapaar\SmsMessage())->driver();
+    $driver = (new SmsMessage)->driver();
     expect(get_class($driver))->toBe(KavenegarMessage::class);
 
 });
@@ -65,11 +67,11 @@ it('can return exception on empty body', function () {
     $connector = m::mock(KavenegarConnector::class);
     $connector->shouldAllowMockingProtectedMethods();
     $connector->shouldReceive('processApiResponse')->once()->andThrow(
-        new \TookanTech\Chapaar\Exceptions\HttpException('Response is not valid JSON', 404)
+        new HttpException('Response is not valid JSON', 404)
     );
 
     $connector->processApiResponse($mockedApiResponse);
-})->throws(\TookanTech\Chapaar\Exceptions\HttpException::class, 'Response is not valid JSON', 404);
+})->throws(HttpException::class, 'Response is not valid JSON', 404);
 
 it('can return exception on not success status', function () {
 
