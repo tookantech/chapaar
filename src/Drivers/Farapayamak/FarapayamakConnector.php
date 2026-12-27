@@ -135,7 +135,7 @@ class FarapayamakConnector implements DriverConnector
         }
 
         if ($json_response->result->RetStatus !== 1) {
-            throw new ApiException($json_response->result->message, $json_response->result->code);
+            throw new ApiException($json_response->result->message, $json_response->result->code, $json_response);
         }
     }
 }

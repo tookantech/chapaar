@@ -2,17 +2,22 @@
 
 namespace TookanTech\Chapaar;
 
+use InvalidArgumentException;
 use TookanTech\Chapaar\Contracts\DriverMessage;
 use TookanTech\Chapaar\Enums\Drivers;
 
 class SmsMessage
 {
-    public function driver($driver = null): DriverMessage
+    public function driver(?Drivers $driver = null): DriverMessage
     {
-        $driver_message = $driver
-        ? Drivers::tryFrom($driver->value)->message()
-        : Drivers::tryFrom(config('chapaar.default'))->message();
+        $resolved = $driver ?? Drivers::tryFrom((string) config('chapaar.default'));
 
-        return new $driver_message;
+        if (! $resolved instanceof Drivers) {
+            throw new InvalidArgumentException('Invalid or unconfigured SMS driver.');
+        }
+
+        $messageClass = $resolved->message();
+
+        return new $messageClass;
     }
 }

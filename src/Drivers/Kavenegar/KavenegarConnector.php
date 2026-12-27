@@ -122,7 +122,7 @@ class KavenegarConnector implements DriverConnector
             throw new HttpException('Response is not valid JSON', $status_code);
         }
         if ($json_response->return->status !== Response::HTTP_OK) {
-            throw new ApiException($json_response->return->message, $json_response->return->status);
+            throw new ApiException($json_response->return->message, $json_response->return->status, $json_response);
         }
     }
 }

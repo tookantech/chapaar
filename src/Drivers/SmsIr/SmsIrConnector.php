@@ -80,7 +80,7 @@ class SmsIrConnector implements DriverConnector
     {
         $url = self::endpoint('credit');
 
-        //todo:: use performApi method by passing request type to the method
+        // todo:: use performApi method by passing request type to the method
         $response = $this->client->get($url);
         $response = $this->processApiResponse($response);
 
@@ -124,7 +124,7 @@ class SmsIrConnector implements DriverConnector
         }
 
         if ($json_response->status !== 1) {
-            throw new ApiException($json_response->message, $json_response->status);
+            throw new ApiException($json_response->message, $json_response->status, $json_response);
         }
     }
 }
