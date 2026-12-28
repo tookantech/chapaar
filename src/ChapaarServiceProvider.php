@@ -5,17 +5,22 @@ namespace TookanTech\Chapaar;
 use Illuminate\Support\Facades\Notification;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
+use TookanTech\Chapaar\Commands\CleanSmsLogsCommand;
 
 class ChapaarServiceProvider extends PackageServiceProvider
 {
-    public function packageBooted()
+    public function packageBooted(): void
     {
         Notification::extend('sms', function ($app) {
-            return new SmsChannel();
+            return new SmsChannel($app->make(Chapaar::class));
         });
+
+        if (config('chapaar.logging.status')) {
+            $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
+        }
     }
 
-    public function packageRegistered()
+    public function packageRegistered(): void
     {
         parent::packageRegistered();
 
@@ -27,7 +32,7 @@ class ChapaarServiceProvider extends PackageServiceProvider
         $package
             ->name('chapaar')
             ->hasTranslations()
-            ->hasMigration('create_sms_messages_table')
-            ->hasConfigFile();
+            ->hasConfigFile()
+            ->hasCommand(CleanSmsLogsCommand::class);
     }
 }

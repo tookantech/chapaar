@@ -23,4 +23,6 @@ interface DriverMessage
     public function getTemplate();
 
     public function setTokens(array $tokens): self;
+
+    public function getTokens();
 }

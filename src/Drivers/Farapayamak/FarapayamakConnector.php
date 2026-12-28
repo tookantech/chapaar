@@ -108,8 +108,8 @@ class FarapayamakConnector implements DriverConnector
     {
 
         $params = [...$params, ...[
-            'username' => $this->setting->username,
-            'password' => $this->setting->password,
+            'username' => static::$setting->username,
+            'password' => static::$setting->password,
         ]];
         $response = $this->client->post($url, [
             'form_params' => $params,
@@ -135,7 +135,7 @@ class FarapayamakConnector implements DriverConnector
         }
 
         if ($json_response->result->RetStatus !== 1) {
-            throw new ApiException($json_response->result->message, $json_response->result->code);
+            throw new ApiException($json_response->result->message, $json_response->result->code, $json_response);
         }
     }
 }

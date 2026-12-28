@@ -2,14 +2,24 @@
 
 namespace TookanTech\Chapaar\Exceptions;
 
-abstract class BaseException extends \RuntimeException
+use RuntimeException;
+
+abstract class BaseException extends RuntimeException
 {
-    public function __construct($message, $code = 0)
-    {
+    public function __construct(
+        string $message,
+        int $code = 0,
+        protected mixed $response = null,
+    ) {
         parent::__construct($message, $code);
     }
 
-    public function errorMessage()
+    public function getResponse(): mixed
+    {
+        return $this->response;
+    }
+
+    public function errorMessage(): string
     {
         return "\r\n".$this->getName()."[{$this->code}] : {$this->message}\r\n";
     }

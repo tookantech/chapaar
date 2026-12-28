@@ -1,5 +1,8 @@
 <?php
 
+use TookanTech\Chapaar\Enums\LogLevel;
+use TookanTech\Chapaar\Models\SmsMessage;
+
 return [
 
     /*
@@ -8,15 +11,36 @@ return [
     'default' => env('CHAPAAR_DRIVER'),
 
     /*
-     * This is the name of the table that will be created by the migration and
-     * used by the SmsMessage model shipped with this package.
+     * Configure database logging for outgoing SMS requests.
      */
-    'table_name' => 'sms_messages',
+    'logging' => [
+        /*
+         * Enable or disable database logging of SMS requests.
+         * When enabled, the package migration is automatically registered.
+         */
+        'status' => env('CHAPAAR_LOGGING_STATUS', false),
 
-    /*
-     * If set to false, no messages will be saved to the database.
-     */
-    'status' => false,
+        /*
+         * The database table name used to store SMS log records.
+         */
+        'table_name' => env('CHAPAAR_LOGGING_TABLE_NAME', 'sms_messages'),
+
+        /*
+         * Determine which SMS calls should be logged.
+         * Supported values: 'all', 'success', 'failed' (see LogLevel enum).
+         */
+        'log_level' => env('CHAPAAR_LOGGING_LEVEL', LogLevel::All->value),
+
+        /*
+         * The Eloquent model class used to store and query SMS log history.
+         */
+        'model' => SmsMessage::class,
+
+        /*
+         * Number of days to retain SMS log records before cleanup via `chapaar:clean-logs`.
+         */
+        'keep_days' => env('CHAPAAR_LOGGING_KEEP_DAYS', 365),
+    ],
 
     /*
      * Timeout if a server does not return a response in seconds.
@@ -47,7 +71,7 @@ return [
             'api_key' => '',
             'line_number' => '',
             'request_options' => [
-                 // \GuzzleHttp\RequestOptions::VERIFY => false,
+                // \GuzzleHttp\RequestOptions::VERIFY => false,
             ],
         ],
         /* Configuration for the 'ghasedak' driver */
