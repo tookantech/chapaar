@@ -5,5 +5,6 @@ return [
     'smsir' => 'smsir',
     'ghasedak' => 'ghasedak',
     'farapayamak' => 'farapayamak',
+    'farazsms' => 'farazsms',
 
 ];

@@ -88,5 +88,16 @@ return [
             'username' => '',
             'password' => '',
         ],
+        /* Configuration for the 'farazsms' driver */
+        'farazsms' => [
+            'title' => 'chapaar::driver.farazsms',
+            'url' => 'https://api.iranpayamak.com/ws/v1/',
+            'api_key' => '',
+            'line_number' => '',
+            'number_format' => 'english',
+            'request_options' => [
+                // \GuzzleHttp\RequestOptions::VERIFY => false,
+            ],
+        ],
     ],
 ];

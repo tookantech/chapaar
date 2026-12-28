@@ -12,6 +12,7 @@ Chapaar offers flexible message sending and verification through multiple SMS pr
 * [sms.ir](https://sms.ir/) (tested)
 * [ghasedak.me](https://ghasedak.me/) (tested)
 * [Farapayamk](https://farapayamak.ir/) (not tested)
+* [Faraz SMS](https://farazsms.com/) (tested)
 * Twillo (coming soon)
 
 
@@ -53,6 +54,12 @@ return [
             'url'         => 'https://api.ghasedak.me/v2/',
             'api_key'     => '',
             'line_number' => '',
+        ],
+        'farazsms' => [
+            'url' => 'https://api.iranpayamak.com/ws/v1/',
+            'api_key' => '',
+            'line_number' => '',
+            'number_format' => 'english',
         ],
     ],
 ];
@@ -112,6 +119,15 @@ $message =(new SmsMessage())
     ->setTokens([
         'test1', // param1
         'test2'  // param2
+    ]);
+
+# Farazsms
+$message =(new SmsMessage())
+    ->driver()
+    ->setTemplate('invoice-paid')
+    ->setTo('09121111111')
+    ->setTokens([
+        'var1' => '123' // 'variable_name' => 'value'
     ]);
 
 $response = Chapaar::verify($message);
